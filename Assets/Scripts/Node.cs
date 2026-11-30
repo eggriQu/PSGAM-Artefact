@@ -70,6 +70,10 @@ public class Node : MonoBehaviour
         {
             Instantiate(spawner.nodePrefab, transform.position + verticalOffset, Quaternion.identity, GameObject.Find("Graph Nodes").transform);
         }
+        else if (nodeCast && !groundCast && AStarManager.verticalNodeSpawning)
+        {
+            AStarManager.allNodesSpawned = true;
+        }
     }
 
     public void DestroyNode()
@@ -102,8 +106,8 @@ public class Node : MonoBehaviour
             }
         }
 
-        Gizmos.DrawLine(transform.position, transform.position + -Vector3.up);
-        Gizmos.DrawLine(transform.position, transform.position + Vector3.right);
+        //Gizmos.DrawLine(transform.position, transform.position + -Vector3.up);
+        //Gizmos.DrawLine(transform.position, transform.position + Vector3.right);
         Gizmos.DrawWireCube(transform.position + (-Vector3.up * 1.28f), Vector2.one * 0.5f);
     }
 

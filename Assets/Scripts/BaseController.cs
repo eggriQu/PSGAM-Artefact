@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem.XR;
@@ -36,6 +37,9 @@ public class BaseController : MonoBehaviour
 
     public BaseState currentState;
     public Coroutine actionCoroutine;
+
+    public Node currentNode;
+    public List<Node> nodePath;
 
     private RaycastHit2D groundCast;
     public LayerMask groundMask;
@@ -150,6 +154,11 @@ public class BaseController : MonoBehaviour
             {
                 beenHit = true;
             }
+        }
+
+        if (collision.gameObject.layer == 7 && collision.GetComponent<Node>() != null)
+        {
+            currentNode = collision.GetComponent<Node>();
         }
     }
 }

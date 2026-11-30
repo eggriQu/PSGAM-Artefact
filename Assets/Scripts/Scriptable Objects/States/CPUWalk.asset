@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 843605b6b43973c4ca01d8ceb2cd2223, type: 3}
+  m_Name: CPUWalk
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerWalk
+  transition:
+    decision: {fileID: 11400000, guid: 09c6a10dbde1b2c4e9e619e7074ed746, type: 2}
+    potentialStates:
+    - {fileID: 11400000, guid: b9c881ca7220927409b311054ad59865, type: 2}
+    - {fileID: 11400000}
+  dashAction: {fileID: 0}
+  currentAction: {fileID: 0}
+  actionList: []

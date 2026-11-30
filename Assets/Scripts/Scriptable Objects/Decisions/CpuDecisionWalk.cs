@@ -1,0 +1,30 @@
+using UnityEngine;
+
+[CreateAssetMenu(menuName = "Decision/CPU/Walk")]
+public class CpuDecisionWalk : IDecision
+{
+    public override int Check(BaseController fsm)
+    {
+        if (fsm.nodePath.Count > 1)
+        {
+            if (fsm.nodePath[1].transform.position.x > fsm.transform.position.x)
+            {
+                fsm.followDirection.x = 1;
+            }
+            else
+            {
+                fsm.followDirection.x = -1;
+            }
+            return 1;
+        }
+        else
+        {
+            return 0;
+        }
+    }
+
+    public override void ActionCheck(BaseController fsm, BaseController.AttackType attackType)
+    {
+
+    }
+}
