@@ -52,10 +52,11 @@ MonoBehaviour:
   hScore: 0
   groundLayer:
     serializedVersion: 2
-    m_Bits: 264
+    m_Bits: 8
   pathLayer:
     serializedVersion: 2
     m_Bits: 128
+  newCollider: {fileID: 0}
 --- !u!58 &9193426451222525933
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -72,7 +73,7 @@ CircleCollider2D:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 8
+    m_Bits: 0
   m_LayerOverridePriority: 0
   m_ForceSendLayers:
     serializedVersion: 2

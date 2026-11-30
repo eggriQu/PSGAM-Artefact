@@ -17,9 +17,12 @@ public class Node : MonoBehaviour
 
     public RaycastHit2D groundCast;
     public RaycastHit2D wallCast;
-    private Vector3 nodeOffset = new Vector3(1.28f, 0, 0);
+    public RaycastHit2D nodeCast;
+    private Vector3 horizontalOffset = new Vector3(1.28f, 0, 0);
+    private Vector3 verticalOffset = new Vector3(0, -1.28f, 0);
     [SerializeField] private LayerMask groundLayer;
     [SerializeField] private LayerMask pathLayer;
+    public Collider2D newCollider;
 
     public float FScore()
     {
@@ -34,6 +37,7 @@ public class Node : MonoBehaviour
         wallCast = Physics2D.Raycast(transform.position, Vector2.right, 1, groundLayer);
 
         Invoke("SpawnNeighbourNode", 0.05f);
+        Invoke("SpawnConnectingNode", 0.05f);
     }
 
     public void Start()
@@ -43,28 +47,29 @@ public class Node : MonoBehaviour
 
     public void Update()
     {
-
+        nodeCast = Physics2D.BoxCast(transform.position + (Vector3.down * 1.28f), Vector2.one * 0.5f, 0, Vector2.zero, 1, pathLayer);
     }
 
     public void SpawnNeighbourNode()
     {
         if (groundCast == false && connections.Count == 0)
         {
-            //SpawnNeighbourNode();
-            Node rightNeighbour = Instantiate(spawner.nodePrefab, transform.position + nodeOffset, Quaternion.identity, GameObject.Find("Graph Nodes").transform).GetComponent<Node>();
+            Node rightNeighbour = Instantiate(spawner.nodePrefab, transform.position + horizontalOffset, Quaternion.identity, GameObject.Find("Graph Nodes").transform).GetComponent<Node>();
             Debug.Log("groundCast false & connections = 0");
         }
         else if (groundCast == true && !wallCast)
         {
-            //SpawnNeighbourNode();
-            Node rightNeighbour = Instantiate(spawner.nodePrefab, transform.position + nodeOffset, Quaternion.identity, GameObject.Find("Graph Nodes").transform).GetComponent<Node>();
+            Node rightNeighbour = Instantiate(spawner.nodePrefab, transform.position + horizontalOffset, Quaternion.identity, GameObject.Find("Graph Nodes").transform).GetComponent<Node>();
             Debug.Log("groundCast true");
         }
     }
 
-    public void ConnectNodePaths()
+    public void SpawnConnectingNode()
     {
-        Debug.Log("Connecting");
+        if (!nodeCast && !groundCast && AStarManager.verticalNodeSpawning)
+        {
+            Instantiate(spawner.nodePrefab, transform.position + verticalOffset, Quaternion.identity, GameObject.Find("Graph Nodes").transform);
+        }
     }
 
     public void DestroyNode()
@@ -99,6 +104,7 @@ public class Node : MonoBehaviour
 
         Gizmos.DrawLine(transform.position, transform.position + -Vector3.up);
         Gizmos.DrawLine(transform.position, transform.position + Vector3.right);
+        Gizmos.DrawWireCube(transform.position + (-Vector3.up * 1.28f), Vector2.one * 0.5f);
     }
 
     private void OnTriggerEnter2D(Collider2D other)

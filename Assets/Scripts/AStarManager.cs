@@ -9,36 +9,29 @@ public class AStarManager : MonoBehaviour
 {
     public static AStarManager instance;
 
-    private float spawnDelay = 2;
-    private bool horizontalNodesSpawned = false;
+    public static bool verticalNodeSpawning;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        Invoke("MakeConnections", 2);
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (spawnDelay > 0 && !horizontalNodesSpawned)
-        {
-            spawnDelay -= Time.deltaTime;
-        }
-        else
-        {
-            horizontalNodesSpawned = true;
-            MakeConnections();
-        }
+
     }
 
     private void MakeConnections()
     {
+        verticalNodeSpawning = true;
+
         foreach (Node node in AllNodes())
         {
             if (!node.groundCast)
             {
-                node.ConnectNodePaths();
+                node.SpawnConnectingNode();
             }
         }
     }
