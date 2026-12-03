@@ -1563,10 +1563,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NodeSpawner
   nodePrefab: {fileID: 5648776900986292631, guid: 55652784d6d6518449dda645de0c0637, type: 3}
   nodeSpawns:
-  - {x: -13.44, y: -5.76}
-  - {x: -12.16, y: -0.6399999}
-  - {x: -4.48, y: 4.48}
-  - {x: 3.2, y: -0.6399999}
+  - {x: -13.44, y: -6.06}
+  - {x: -12.16, y: -0.9399999}
+  - {x: -4.48, y: 4.18}
+  - {x: 3.2, y: -0.9399999}
 --- !u!1001 &7274906564831460094
 PrefabInstance:
   m_ObjectHideFlags: 0

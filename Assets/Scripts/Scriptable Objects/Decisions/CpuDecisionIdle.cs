@@ -7,7 +7,14 @@ public class CpuDecisionIdle : IDecision
     {
         if (fsm.nodePath.Count > 1)
         {
-            return 1;
+            if (fsm.nodePath[1].transform.position.y <= fsm.transform.position.y)
+            {
+                return 1;
+            }
+            else
+            {
+                return 2;
+            }
         }
         else
         {

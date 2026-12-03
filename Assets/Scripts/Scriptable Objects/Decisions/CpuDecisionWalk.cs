@@ -7,15 +7,25 @@ public class CpuDecisionWalk : IDecision
     {
         if (fsm.nodePath.Count > 1)
         {
-            if (fsm.nodePath[1].transform.position.x > fsm.transform.position.x)
+            if (fsm.nodePath[1].transform.position.y <= fsm.transform.position.y)
             {
-                fsm.followDirection.x = 1;
+                if (fsm.nodePath[1].transform.position.x > fsm.transform.position.x)
+                {
+                    fsm.followDirection.x = 1;
+                    fsm.facingDirection = fsm.followDirection;
+                }
+                else
+                {
+                    fsm.followDirection.x = -1;
+                    fsm.facingDirection = fsm.followDirection;
+                }
+
+                return 1;
             }
             else
             {
-                fsm.followDirection.x = -1;
+                return 2;
             }
-            return 1;
         }
         else
         {

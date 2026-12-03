@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 416cb3708e44ade45b2ca55c7bca6e17, type: 3}
+  m_Name: CPUAir
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAir
+  transition:
+    decision: {fileID: 11400000, guid: 40400940258cafa47847ce10aebfeaf4, type: 2}
+    potentialStates:
+    - {fileID: 11400000, guid: b9c881ca7220927409b311054ad59865, type: 2}
+    - {fileID: 11400000, guid: 14ec8d79a5d93e54389f641f3c2098da, type: 2}
+    - {fileID: 11400000}
+  dashAction: {fileID: 0}
+  currentAction: {fileID: 0}
+  actionList: []

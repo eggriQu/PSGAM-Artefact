@@ -17,6 +17,7 @@ MonoBehaviour:
     potentialStates:
     - {fileID: 11400000, guid: b9c881ca7220927409b311054ad59865, type: 2}
     - {fileID: 11400000}
+    - {fileID: 11400000, guid: 1e0fd33c98ee8254c95427c594a27db3, type: 2}
   dashAction: {fileID: 0}
   currentAction: {fileID: 0}
   actionList: []

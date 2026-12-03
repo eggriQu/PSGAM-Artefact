@@ -53,6 +53,7 @@ public class BaseController : MonoBehaviour
 
     public virtual void Update()
     {
+        GetClosestNode();
         currentState.UpdateLogic(this);
 
         if (rb.linearVelocityY <= 0f && isAirborne && isFalling)
@@ -113,6 +114,7 @@ public class BaseController : MonoBehaviour
     private void OnDrawGizmos()
     {
         Gizmos.DrawWireCube(transform.position + (-transform.up * 0.5f), Vector2.one * 0.5f);
+        if (currentNode != null) Gizmos.DrawLine(transform.position, currentNode.transform.position);
     }
 
     public void ChangeUsingTransition()
@@ -124,6 +126,22 @@ public class BaseController : MonoBehaviour
             if (currentState != currentState.transition.potentialStates[stateIndex])
             {
                 ChangeState(currentState.transition.potentialStates[stateIndex]);
+            }
+        }
+    }
+
+    public void GetClosestNode()
+    {
+        if (AStarManager.allNodesSpawned)
+        {
+            foreach (Node n in AStarManager.instance.AllNodes())
+            {
+                float distanceToPlayer = Vector2.Distance(n.transform.position, transform.position);
+
+                if (distanceToPlayer < Vector2.Distance(currentNode.transform.position, transform.position))
+                {
+                    currentNode = n;
+                }
             }
         }
     }
@@ -156,7 +174,7 @@ public class BaseController : MonoBehaviour
             }
         }
 
-        if (collision.gameObject.layer == 7 && collision.GetComponent<Node>() != null)
+        if (collision.gameObject.layer == 7 && collision.GetComponent<Node>() != null && currentNode == null)
         {
             currentNode = collision.GetComponent<Node>();
         }
