@@ -5,44 +5,51 @@ public class CpuDecisionAir : IDecision
 {
     public override int Check(BaseController fsm)
     {
-        if (fsm.nodePath.Count > 1)
+        if (!fsm.beenHit)
         {
-            if (!fsm.isAirborne)
+            if (fsm.nodePath.Count > 1 && fsm.currentOpponent != null)
             {
-                return 1;
-            }
-            else
-            {
-                if (fsm.nodePath[1].transform.position.x > fsm.transform.position.x)
+                if (!fsm.isAirborne)
                 {
-                    fsm.followDirection.x = 1;
-                    fsm.facingDirection = fsm.followDirection;
+                    if (fsm.transform.position.x - fsm.currentOpponent.transform.position.x > 3
+                    || fsm.transform.position.x - fsm.currentOpponent.transform.position.x < -3)
+                    {
+                        return 3;
+                    }
+                    else
+                    {
+                        return 1;
+                    }
                 }
-                else if (fsm.nodePath[1].transform.position.x > fsm.transform.position.x)
+                else
                 {
-                    fsm.followDirection.x = -1;
-                    fsm.facingDirection = fsm.followDirection;
-                }
-                else if (fsm.nodePath[1].transform.position.x - fsm.transform.position.x == Mathf.Epsilon)
-                {
-                    if (fsm.currentOpponent.transform.position.x > fsm.transform.position.x)
+                    if (fsm.nodePath[1].transform.position.x > fsm.transform.position.x)
                     {
                         fsm.followDirection.x = 1;
                         fsm.facingDirection = fsm.followDirection;
                     }
-                    else
+                    else if (fsm.nodePath[1].transform.position.x > fsm.transform.position.x)
                     {
                         fsm.followDirection.x = -1;
                         fsm.facingDirection = fsm.followDirection;
                     }
-                }
 
-                return 2;
+                    if (fsm.nodePath[1].transform.position.x - fsm.transform.position.x == Mathf.Epsilon)
+                    {
+                        fsm.facingDirection = fsm.followDirection;
+                    }
+
+                    return 2;
+                }
+            }
+            else
+            {
+                return 0;
             }
         }
         else
         {
-            return 0;
+            return 4;
         }
     }
 

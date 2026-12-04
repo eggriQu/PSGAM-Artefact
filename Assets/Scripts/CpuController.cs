@@ -40,6 +40,7 @@ public class CpuController : BaseController
             targetPlayer = AllPlayers()[0];
         }
 
+        currentOpponent = targetPlayer;
         nodePath = AStarManager.instance.GeneratePath(currentNode, targetPlayer.currentNode);
     }
 

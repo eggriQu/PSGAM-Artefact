@@ -1,24 +1,40 @@
 using UnityEngine;
+using UnityEngine.InputSystem.XR;
 
 [CreateAssetMenu(menuName = "Decision/CPU/Idle")]
 public class CpuDecisionIdle : IDecision
 {
     public override int Check(BaseController fsm)
     {
-        if (fsm.nodePath.Count > 1)
+        if (!fsm.beenHit)
         {
-            if (fsm.nodePath[1].transform.position.y <= fsm.transform.position.y)
+            if (fsm.nodePath.Count > 1 && fsm.currentOpponent != null)
             {
-                return 1;
+                if (fsm.nodePath[1].transform.position.y <= fsm.transform.position.y)
+                {
+                    if (fsm.transform.position.x - fsm.currentOpponent.transform.position.x > 3
+                    || fsm.transform.position.x - fsm.currentOpponent.transform.position.x < -3)
+                    {
+                        return 3;
+                    }
+                    else
+                    {
+                        return 1;
+                    }
+                }
+                else
+                {
+                    return 2;
+                }
             }
             else
             {
-                return 2;
+                return 0;
             }
         }
         else
         {
-            return 0;
+            return 4;
         }
     }
 

@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07bacde90300b054ab63b9c4f2dfc82b, type: 3}
+  m_Name: CPUHit
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHit
+  transition:
+    decision: {fileID: 11400000, guid: 93667e16b5faeba41bbf3fa5abb98a8a, type: 2}
+    potentialStates:
+    - {fileID: 11400000, guid: 1e0fd33c98ee8254c95427c594a27db3, type: 2}
+    - {fileID: 11400000, guid: 14ec8d79a5d93e54389f641f3c2098da, type: 2}
+    - {fileID: 11400000, guid: 1e0fd33c98ee8254c95427c594a27db3, type: 2}
+    - {fileID: 11400000, guid: 5414a76a7458bd7438814865c50b4bd8, type: 2}
+  dashAction: {fileID: 0}
+  currentAction: {fileID: 11400000, guid: ba1a0d32279dace4fa325f4fbeaa2d1f, type: 2}
+  actionList:
+  - {fileID: 11400000, guid: ab3f429ca5159354490f0f131853909f, type: 2}
+  - {fileID: 11400000, guid: ba1a0d32279dace4fa325f4fbeaa2d1f, type: 2}

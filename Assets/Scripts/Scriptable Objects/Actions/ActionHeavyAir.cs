@@ -8,11 +8,15 @@ public class ActionHeavyAir : IAction
     {
         SetActionTime();
         controller.SetAnimation("Air_Heavy");
+        Vector2 dashDirection; float force;
+        if (controller.followDirection.x != 0) { dashDirection = controller.facingDirection; force = 20; }
+        else { dashDirection = controller.followDirection; force = 15; }
+
         yield return new WaitForSeconds(startup);
         controller.SetColliderValues(hitboxOffsetX * controller.facingDirection.x, hitboxOffsetY, hitboxSizeX, hitboxSizeY);
         controller.rb.linearVelocity = Vector2.zero;
         controller.rb.gravityScale = 0;
-        controller.rb.AddForce(controller.facingDirection * 15f, ForceMode2D.Impulse);
+        controller.rb.AddForce(dashDirection * force, ForceMode2D.Impulse);
 
         yield return new WaitForSeconds(active);
         controller.rb.gravityScale = controller.fallingGravity;
