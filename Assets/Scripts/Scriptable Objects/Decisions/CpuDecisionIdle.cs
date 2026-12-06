@@ -64,6 +64,7 @@ public class CpuDecisionIdle : IDecision
         }
         else
         {
+            fsm.isAttacking = false;
             fsm.currentState.currentAction = null;
             fsm.actionCoroutine = null;
         }

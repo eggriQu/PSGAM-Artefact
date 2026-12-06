@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ActionStagger
   startupFrames: 0
   activeFrames: 0
-  recoveryFrames: 0.5
+  recoveryFrames: 0.15
   hitboxOffsetX: 0
   hitboxOffsetY: 0
   hitboxSizeX: 0

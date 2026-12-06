@@ -85,8 +85,17 @@ public class CpuDecisionAir : IDecision
                 fsm.currentState.currentAction = fsm.currentState.actionList[1];
                 fsm.actionCoroutine = fsm.StartCoroutine(fsm.currentState.actionList[1].ActionRoutine(fsm));
             }
+            else if (fsm.transform.position.x - fsm.currentOpponent.transform.position.x > 4
+                || fsm.transform.position.x - fsm.currentOpponent.transform.position.x < -4)
+            {
+                fsm.followDirection = (fsm.currentOpponent.transform.position - fsm.transform.position).normalized;
+                fsm.facingDirection = fsm.followDirection;
+                fsm.currentState.currentAction = fsm.currentState.dashAction;
+                fsm.actionCoroutine = fsm.StartCoroutine(fsm.currentState.dashAction.ActionRoutine(fsm));
+            }
             else
             {
+                fsm.isAttacking = false;
                 fsm.currentState.currentAction = null;
                 fsm.actionCoroutine = null;
             }

@@ -79,6 +79,7 @@ public class CpuDecisionWalk : IDecision
         }
         else
         {
+            fsm.isAttacking = false;
             fsm.currentState.currentAction = null;
             fsm.actionCoroutine = null;
         }
