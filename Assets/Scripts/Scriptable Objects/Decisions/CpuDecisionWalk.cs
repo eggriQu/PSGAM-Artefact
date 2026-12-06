@@ -5,6 +5,13 @@ public class CpuDecisionWalk : IDecision
 {
     public override int Check(BaseController fsm)
     {
+        float distanceToSprint;
+
+        if (fsm.currentState.name == "CPUWalk") { distanceToSprint = 3; }
+        else { distanceToSprint = 1; }
+
+        ActionCheck(fsm, BaseController.AttackType.Heavy);
+
         if (!fsm.beenHit)
         {
             if (fsm.nodePath.Count > 1 && fsm.currentOpponent != null)
@@ -22,8 +29,8 @@ public class CpuDecisionWalk : IDecision
                         fsm.facingDirection = fsm.followDirection;
                     }
 
-                    if (fsm.transform.position.x - fsm.currentOpponent.transform.position.x > 3
-                    || fsm.transform.position.x - fsm.currentOpponent.transform.position.x < -3)
+                    if (fsm.transform.position.x - fsm.currentOpponent.transform.position.x > distanceToSprint
+                    || fsm.transform.position.x - fsm.currentOpponent.transform.position.x < -distanceToSprint)
                     {
                         return 3;
                     }
@@ -50,6 +57,30 @@ public class CpuDecisionWalk : IDecision
 
     public override void ActionCheck(BaseController fsm, BaseController.AttackType attackType)
     {
+        if (fsm.currentOpponent == null) { return; }
 
+        if (fsm.actionCoroutine != null) { fsm.StopCoroutine(fsm.actionCoroutine); }
+        fsm.isAttacking = true;
+
+        if (fsm.opponentCasts[0] || fsm.opponentCasts[1] || fsm.opponentCasts[7])
+        {
+            fsm.currentState.currentAction = fsm.currentState.actionList[1];
+            fsm.actionCoroutine = fsm.StartCoroutine(fsm.currentState.actionList[1].ActionRoutine(fsm));
+        }
+        else if (fsm.opponentCasts[2] || fsm.opponentCasts[6])
+        {
+            fsm.currentState.currentAction = fsm.currentState.actionList[0];
+            fsm.actionCoroutine = fsm.StartCoroutine(fsm.currentState.actionList[0].ActionRoutine(fsm));
+        }
+        else if (fsm.opponentCasts[3] || fsm.opponentCasts[4] || fsm.opponentCasts[5])
+        {
+            fsm.currentState.currentAction = fsm.currentState.actionList[1];
+            fsm.actionCoroutine = fsm.StartCoroutine(fsm.currentState.actionList[1].ActionRoutine(fsm));
+        }
+        else
+        {
+            fsm.currentState.currentAction = null;
+            fsm.actionCoroutine = null;
+        }
     }
 }

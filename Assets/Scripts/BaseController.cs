@@ -42,8 +42,10 @@ public class BaseController : MonoBehaviour
     public List<Node> nodePath;
 
     private RaycastHit2D groundCast;
+    public RaycastHit2D[] opponentCasts = new RaycastHit2D[8];
     public LayerMask groundMask;
     [SerializeField] private LayerMask groundLayer;
+    public LayerMask playerLayer;
     public LayerMask ignoreLayer;
 
     public virtual void Awake()

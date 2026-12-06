@@ -55,12 +55,10 @@ public class Node : MonoBehaviour
         if (groundCast == false && connections.Count == 0)
         {
             Node rightNeighbour = Instantiate(spawner.nodePrefab, transform.position + horizontalOffset, Quaternion.identity, GameObject.Find("Graph Nodes").transform).GetComponent<Node>();
-            Debug.Log("groundCast false & connections = 0");
         }
         else if (groundCast == true && !wallCast)
         {
             Node rightNeighbour = Instantiate(spawner.nodePrefab, transform.position + horizontalOffset, Quaternion.identity, GameObject.Find("Graph Nodes").transform).GetComponent<Node>();
-            Debug.Log("groundCast true");
         }
     }
 

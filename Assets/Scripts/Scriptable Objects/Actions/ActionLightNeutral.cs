@@ -24,5 +24,13 @@ public class ActionLightNeutral : IAction
     {
         Vector2 currentVelocity = controller.rb.linearVelocity;
         controller.rb.linearVelocity = Vector2.MoveTowards(currentVelocity, Vector2.zero, 0);
+
+        if (controller.beenHit)
+        {
+            controller.StopCoroutine(controller.actionCoroutine);
+            controller.SetColliderValues(0, 0, 0.1f, 0.1f);
+            controller.isAttacking = false;
+            controller.actionCoroutine = null;
+        }
     }
 }

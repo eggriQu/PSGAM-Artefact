@@ -21,5 +21,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 5414a76a7458bd7438814865c50b4bd8, type: 2}
     - {fileID: 11400000, guid: ef166ffef1b56c549b1d04dc1769b7a1, type: 2}
   dashAction: {fileID: 0}
-  currentAction: {fileID: 0}
-  actionList: []
+  currentAction: {fileID: 11400000, guid: 27adefe014ffc2d45b95412f233c823f, type: 2}
+  actionList:
+  - {fileID: 11400000, guid: 27adefe014ffc2d45b95412f233c823f, type: 2}
+  - {fileID: 11400000, guid: 1b1ca8a46a227c94b9729b68294d4a15, type: 2}

@@ -165,6 +165,9 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
+  playerLayer:
+    serializedVersion: 2
+    m_Bits: 512
   ignoreLayer:
     serializedVersion: 2
     m_Bits: 2147483648

@@ -23,6 +23,12 @@ public class ActionHeavyDash : IAction
 
     public override void UpdateActionPhysics(BaseController controller)
     {
-
+        if (controller.beenHit)
+        {
+            controller.StopCoroutine(controller.actionCoroutine);
+            controller.SetColliderValues(0, 0, 0.1f, 0.1f);
+            controller.isAttacking = false;
+            controller.actionCoroutine = null;
+        }
     }
 }
