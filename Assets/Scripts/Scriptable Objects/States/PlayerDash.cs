@@ -21,7 +21,7 @@ public class PlayerDash : BaseState
         }
         else
         {
-            currentAction.UpdateActionPhysics(controller);
+            if (currentAction != null) { currentAction.UpdateActionPhysics(controller); }
         }
     }
 

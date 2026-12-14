@@ -17,7 +17,7 @@ public class PlayerAir : BaseState
             controller.isDashing = false;
         }
 
-        if (controller.isGrounded)
+        if (controller.isGrounded && !controller.isAttacking && !controller.usedAirDash)
         {
             controller.rb.linearVelocityY = 0f;
             controller.rb.AddForceY(controller.jumpForce, ForceMode2D.Impulse);

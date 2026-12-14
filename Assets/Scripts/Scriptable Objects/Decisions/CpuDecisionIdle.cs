@@ -47,26 +47,36 @@ public class CpuDecisionIdle : IDecision
         if (fsm.actionCoroutine != null) { fsm.StopCoroutine(fsm.actionCoroutine); }
         fsm.isAttacking = true;
 
-        if (fsm.opponentCasts[0] || fsm.opponentCasts[1] || fsm.opponentCasts[7])
+        bool upperCastsHit = fsm.opponentCasts[0] || fsm.opponentCasts[1] || fsm.opponentCasts[7];
+        bool sideCastsHit = fsm.opponentCasts[2] || fsm.opponentCasts[6];
+        bool lowerCastsHit = fsm.opponentCasts[3] || fsm.opponentCasts[4] || fsm.opponentCasts[5];
+        bool anyCastsHit = upperCastsHit || sideCastsHit || lowerCastsHit;
+
+        if (upperCastsHit)
         {
             fsm.currentState.currentAction = fsm.currentState.actionList[1];
             fsm.actionCoroutine = fsm.StartCoroutine(fsm.currentState.actionList[1].ActionRoutine(fsm));
         }
-        else if (fsm.opponentCasts[2] || fsm.opponentCasts[6])
+        else if (sideCastsHit)
         {
             fsm.currentState.currentAction = fsm.currentState.actionList[0];
             fsm.actionCoroutine = fsm.StartCoroutine(fsm.currentState.actionList[0].ActionRoutine(fsm));
         }
-        else if (fsm.opponentCasts[3] || fsm.opponentCasts[4] || fsm.opponentCasts[5])
+        else if (lowerCastsHit)
         {
             fsm.currentState.currentAction = fsm.currentState.actionList[1];
             fsm.actionCoroutine = fsm.StartCoroutine(fsm.currentState.actionList[1].ActionRoutine(fsm));
         }
-        else
+        else if (!anyCastsHit && fsm.nodePath.Count > 1)
         {
             fsm.isAttacking = false;
             fsm.currentState.currentAction = null;
             fsm.actionCoroutine = null;
+        }
+        else
+        {
+            fsm.currentState.currentAction = fsm.currentState.actionList[0];
+            fsm.actionCoroutine = fsm.StartCoroutine(fsm.currentState.actionList[0].ActionRoutine(fsm));
         }
     }
 }
