@@ -27,6 +27,11 @@ public class PlayerDash : BaseState
 
     public override void UpdateLogic(BaseController controller)
     {
+        if (!controller.anim.GetCurrentAnimatorStateInfo(0).IsName("Dashing") && controller.actionCoroutine == null)
+        {
+            controller.SetAnimation("Dashing");
+        }
+
         controller.ChangeUsingTransition();
     }
 

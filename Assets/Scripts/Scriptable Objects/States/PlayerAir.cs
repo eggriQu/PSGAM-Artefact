@@ -53,6 +53,11 @@ public class PlayerAir : BaseState
 
     public override void UpdateLogic(BaseController controller)
     {
+        if (!controller.anim.GetCurrentAnimatorStateInfo(0).IsName("Jumping") && controller.actionCoroutine == null)
+        {
+            controller.SetAnimation("Jumping");
+        }
+
         controller.ChangeUsingTransition();
     }
 

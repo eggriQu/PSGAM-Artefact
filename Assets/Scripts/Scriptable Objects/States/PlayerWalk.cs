@@ -27,6 +27,11 @@ public class PlayerWalk : BaseState
 
     public override void UpdateLogic(BaseController controller)
     {
+        if (!controller.anim.GetCurrentAnimatorStateInfo(0).IsName("Walking") && controller.actionCoroutine == null)
+        {
+            controller.SetAnimation("Walking");
+        }
+
         controller.ChangeUsingTransition();
     }
 

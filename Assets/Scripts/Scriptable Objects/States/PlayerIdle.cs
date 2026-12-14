@@ -24,6 +24,11 @@ public class PlayerIdle : BaseState
 
     public override void UpdateLogic(BaseController controller)
     {
+        if (!controller.anim.GetCurrentAnimatorStateInfo(0).IsName("Idle") && controller.actionCoroutine == null)
+        {
+            controller.SetAnimation("Idle");
+        }
+
         controller.ChangeUsingTransition();
     }
 

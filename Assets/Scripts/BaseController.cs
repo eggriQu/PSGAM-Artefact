@@ -32,7 +32,7 @@ public class BaseController : MonoBehaviour
 
     public BoxCollider2D attackCollider;
     public CapsuleCollider2D hitCollider;
-    [SerializeField] private Animator anim;
+    public Animator anim;
     [SerializeField] private SpriteRenderer spriteRenderer;
 
     public BaseState currentState;
