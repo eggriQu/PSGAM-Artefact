@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -20,6 +21,7 @@ public class BaseController : MonoBehaviour
     public bool isFalling;
     public bool isGrounded;
     public bool isAttacking;
+    public bool usedAction;
     public bool beenHit;
     public BaseController currentOpponent;
     public AttackType currentAttack;
@@ -139,12 +141,38 @@ public class BaseController : MonoBehaviour
             foreach (Node n in AStarManager.instance.AllNodes())
             {
                 float distanceToPlayer = Vector2.Distance(n.transform.position, transform.position);
+                bool isBelowPlayer = transform.position.y >= n.transform.position.y;
 
-                if (distanceToPlayer < Vector2.Distance(currentNode.transform.position, transform.position))
+                if (distanceToPlayer < Vector2.Distance(currentNode.transform.position, transform.position) && isBelowPlayer)
                 {
                     currentNode = n;
                 }
             }
+        }
+    }
+
+    public IEnumerator ActionCooldown(float time)
+    {
+        usedAction = true;
+
+        yield return new WaitForSeconds(time);
+
+        usedAction = false;
+    }
+
+    public void CooldownCheck()
+    {
+        if (currentOpponent == null) { return; }
+
+        if (beenHit)
+        {
+            Debug.Log("Hit");
+            StartCoroutine(currentOpponent.ActionCooldown(0.4f));
+        }
+        else
+        {
+            Debug.Log("Not Hit");
+            StartCoroutine(currentOpponent.ActionCooldown(0.8f));
         }
     }
 
@@ -173,6 +201,7 @@ public class BaseController : MonoBehaviour
             if (currentOpponent != this && currentOpponent.isAttacking)
             {
                 beenHit = true;
+                CooldownCheck();
             }
         }
 

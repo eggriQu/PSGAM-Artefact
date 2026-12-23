@@ -49,14 +49,14 @@ public class CpuController : BaseController
 
     private void OppCastCheck()
     {
-        opponentCasts[0] = Physics2D.Raycast(transform.position, Vector2.up, 2.5f, playerLayer); Debug.Log("Up cast:" + !opponentCasts[0]);
-        opponentCasts[1] = Physics2D.Raycast(transform.position, Vector2.one, 2.5f, playerLayer); Debug.Log("Upright cast:" + !opponentCasts[1]);
-        opponentCasts[2] = Physics2D.Raycast(transform.position, Vector2.right, 2.5f, playerLayer); Debug.Log("right cast:" + !opponentCasts[2]);
-        opponentCasts[3] = Physics2D.Raycast(transform.position, Vector2.down + Vector2.right, 2.5f, playerLayer); Debug.Log("downright cast:" + !opponentCasts[3]);
-        opponentCasts[4] = Physics2D.Raycast(transform.position, Vector2.down, 2.5f, playerLayer); Debug.Log("down cast:" + !opponentCasts[4]);
-        opponentCasts[5] = Physics2D.Raycast(transform.position, -Vector2.one, 2.5f, playerLayer); Debug.Log("downleft cast:" + !opponentCasts[5]);
-        opponentCasts[6] = Physics2D.Raycast(transform.position, Vector2.left, 2.5f, playerLayer); Debug.Log("left cast:" + !opponentCasts[6]);
-        opponentCasts[7] = Physics2D.Raycast(transform.position, Vector2.left + Vector2.up, 2.5f, playerLayer); Debug.Log("Upleft cast:" + !opponentCasts[7]);
+        opponentCasts[0] = Physics2D.Raycast(transform.position, Vector2.up, 2.5f, playerLayer);
+        opponentCasts[1] = Physics2D.Raycast(transform.position, Vector2.one, 2.5f, playerLayer);
+        opponentCasts[2] = Physics2D.Raycast(transform.position, Vector2.right, 2.5f, playerLayer);
+        opponentCasts[3] = Physics2D.Raycast(transform.position, Vector2.down + Vector2.right, 2.5f, playerLayer);
+        opponentCasts[4] = Physics2D.Raycast(transform.position, Vector2.down, 2.5f, playerLayer);
+        opponentCasts[5] = Physics2D.Raycast(transform.position, -Vector2.one, 2.5f, playerLayer);
+        opponentCasts[6] = Physics2D.Raycast(transform.position, Vector2.left, 2.5f, playerLayer);
+        opponentCasts[7] = Physics2D.Raycast(transform.position, Vector2.left + Vector2.up, 2.5f, playerLayer);
 
         foreach (RaycastHit2D ray in opponentCasts)
         {

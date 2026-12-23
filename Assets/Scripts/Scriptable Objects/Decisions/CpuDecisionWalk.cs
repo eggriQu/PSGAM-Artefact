@@ -16,7 +16,7 @@ public class CpuDecisionWalk : IDecision
         {
             if (fsm.nodePath.Count > 1 && fsm.currentOpponent != null)
             {
-                if (fsm.nodePath[1].transform.position.y <= fsm.transform.position.y)
+                if (fsm.nodePath[1].transform.position.y <= fsm.transform.position.y && !fsm.isAirborne)
                 {
                     if (fsm.nodePath[1].transform.position.x > fsm.transform.position.x)
                     {
@@ -57,7 +57,7 @@ public class CpuDecisionWalk : IDecision
 
     public override void ActionCheck(BaseController fsm, BaseController.AttackType attackType)
     {
-        if (fsm.currentOpponent == null) { return; }
+        if (fsm.currentOpponent == null || fsm.usedAction) { return; }
 
         if (fsm.actionCoroutine != null) { fsm.StopCoroutine(fsm.actionCoroutine); }
         fsm.isAttacking = true;
@@ -82,7 +82,7 @@ public class CpuDecisionWalk : IDecision
             fsm.currentState.currentAction = fsm.currentState.actionList[1];
             fsm.actionCoroutine = fsm.StartCoroutine(fsm.currentState.actionList[1].ActionRoutine(fsm));
         }
-        else if (!anyCastsHit && fsm.nodePath.Count > 1)
+        else if (!anyCastsHit && fsm.nodePath.Count > 1 || fsm.usedAction)
         {
             fsm.isAttacking = false;
             fsm.currentState.currentAction = null;

@@ -10,6 +10,7 @@ public class ActionLightDash : IAction
         controller.SetAnimation("Dash_Light");
         yield return new WaitForSeconds(startup);
         controller.SetColliderValues(hitboxOffsetX * controller.facingDirection.x, hitboxOffsetY, hitboxSizeX, hitboxSizeY);
+        controller.currentOpponent?.CooldownCheck();
 
         yield return new WaitForSeconds(active);
         controller.SetColliderValues(0, 0, 0.1f, 0.1f);

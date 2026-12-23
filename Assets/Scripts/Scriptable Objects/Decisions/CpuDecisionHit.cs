@@ -10,7 +10,7 @@ public class CpuDecisionHit : IDecision
         {
             if (fsm.nodePath.Count > 1 && fsm.currentOpponent != null)
             {
-                if (fsm.nodePath[1].transform.position.y <= fsm.transform.position.y)
+                if (fsm.nodePath[1].transform.position.y <= fsm.transform.position.y && !fsm.isAirborne)
                 {
                     if (fsm.transform.position.x - fsm.currentOpponent.transform.position.x > 3
                     || fsm.transform.position.x - fsm.currentOpponent.transform.position.x < -3)

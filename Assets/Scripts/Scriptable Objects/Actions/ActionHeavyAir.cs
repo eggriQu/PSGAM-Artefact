@@ -19,6 +19,7 @@ public class ActionHeavyAir : IAction
         controller.rb.AddForce(dashDirection * force, ForceMode2D.Impulse);
 
         yield return new WaitForSeconds(active);
+        controller.currentOpponent?.CooldownCheck();
         controller.rb.gravityScale = controller.fallingGravity;
         controller.SetColliderValues(0, 0, 0.1f, 0.1f);
 

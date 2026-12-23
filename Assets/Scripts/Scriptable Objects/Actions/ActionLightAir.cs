@@ -11,6 +11,7 @@ public class ActionLightAir : IAction
         yield return new WaitForSeconds(startup);
         controller.SetColliderValues(hitboxOffsetX * controller.facingDirection.x, hitboxOffsetY, hitboxSizeX, hitboxSizeY);
         controller.rb.AddForceX(controller.facingDirection.x * 3.5f, ForceMode2D.Impulse);
+        controller.currentOpponent?.CooldownCheck();
 
         yield return new WaitForSeconds(active);
         controller.SetColliderValues(0, 0, 0.1f, 0.1f);

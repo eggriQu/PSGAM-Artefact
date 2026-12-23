@@ -15,7 +15,7 @@ MonoBehaviour:
   transition:
     decision: {fileID: 11400000, guid: 93667e16b5faeba41bbf3fa5abb98a8a, type: 2}
     potentialStates:
-    - {fileID: 11400000, guid: 1e0fd33c98ee8254c95427c594a27db3, type: 2}
+    - {fileID: 11400000, guid: b9c881ca7220927409b311054ad59865, type: 2}
     - {fileID: 11400000, guid: 14ec8d79a5d93e54389f641f3c2098da, type: 2}
     - {fileID: 11400000, guid: 1e0fd33c98ee8254c95427c594a27db3, type: 2}
     - {fileID: 11400000, guid: 5414a76a7458bd7438814865c50b4bd8, type: 2}
