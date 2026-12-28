@@ -149,6 +149,7 @@ MonoBehaviour:
   isFalling: 0
   isGrounded: 0
   isAttacking: 0
+  usedAction: 0
   beenHit: 0
   currentOpponent: {fileID: 0}
   currentAttack: 0

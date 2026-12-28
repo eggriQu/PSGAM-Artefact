@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: StaggerHeavyAction
   m_EditorClassIdentifier: Assembly-CSharp::ActionStagger
   startupFrames: 0
-  activeFrames: 0
-  recoveryFrames: 0.25
+  activeFrames: 0.25
+  recoveryFrames: 0.8
   hitboxOffsetX: 0
   hitboxOffsetY: 0
   hitboxSizeX: 0

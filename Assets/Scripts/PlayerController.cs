@@ -80,6 +80,8 @@ public class PlayerController : BaseController
 
     private void Moving(InputAction.CallbackContext context)
     {
+        if (currentState.name == "PlayerHit") { return; }
+
         followDirection = context.ReadValue<Vector2>();
 
         if (followDirection.x != 0)

@@ -9,14 +9,17 @@ public class ActionStagger : IAction
         Time.timeScale = 0;
 
         controller.rb.linearVelocity = Vector2.zero;
-        Vector2 hitForce = controller.currentOpponent.facingDirection * 7.5f;
+        Vector2 hitForce = new Vector2(controller.currentOpponent.facingDirection.x, 1) * 7.5f;
+
+        yield return new WaitForSecondsRealtime(activeFrames);
         controller.rb.AddForce(hitForce, ForceMode2D.Impulse);
+
+        Time.timeScale = 1;
+
         yield return new WaitForSecondsRealtime(recoveryFrames);
         controller.actionCoroutine = null;
         controller.beenHit = false;
         controller.isAttacking = false;
-
-        Time.timeScale = 1;
     }
 
     public override void UpdateActionPhysics(BaseController controller)

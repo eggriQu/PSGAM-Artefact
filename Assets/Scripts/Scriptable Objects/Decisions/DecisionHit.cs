@@ -7,6 +7,8 @@ public class DecisionHit : IDecision
 {
     public override int Check(BaseController controller)
     {
+        if (controller.beenHit) { return default; }
+
         if (!controller.isAirborne)
         {
             if (controller.followDirection.x == 0)
