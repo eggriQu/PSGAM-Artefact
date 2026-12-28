@@ -47,6 +47,9 @@ public class CpuDecisionIdle : IDecision
         if (fsm.actionCoroutine != null) { fsm.StopCoroutine(fsm.actionCoroutine); }
         fsm.isAttacking = true;
 
+        int castIndex = default;
+        bool notThisCollider = fsm.opponentCasts[castIndex].collider != fsm.hitCollider;
+
         bool upperCastsHit = fsm.opponentCasts[0] || fsm.opponentCasts[1] || fsm.opponentCasts[7];
         bool sideCastsHit = fsm.opponentCasts[2] || fsm.opponentCasts[6];
         bool lowerCastsHit = fsm.opponentCasts[3] || fsm.opponentCasts[4] || fsm.opponentCasts[5];
